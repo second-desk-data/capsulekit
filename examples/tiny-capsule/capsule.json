@@ -1,0 +1,93 @@
+{
+  "capsule_format": "1.0",
+  "identity": {
+    "id": "seconddesk/tinycalc",
+    "name": "TinyCalc",
+    "version": "0.2.0",
+    "kind": "library",
+    "summary": "A tiny calculator package used as a test fixture.",
+    "publisher": {
+      "name": "Second Desk"
+    },
+    "license": "MIT",
+    "homepage": null
+  },
+  "purpose": {
+    "does": [
+      "Adds and divides numbers."
+    ],
+    "does_not": [
+      "Does not persist anything."
+    ]
+  },
+  "capabilities": [
+    {
+      "id": "arithmetic",
+      "description": "Adds and divides numbers.",
+      "inputs": {
+        "a": "number",
+        "b": "number"
+      },
+      "outputs": {
+        "result": "number"
+      }
+    }
+  ],
+  "interfaces": [
+    {
+      "type": "python-api",
+      "name": "tinycalc",
+      "entry": "tinycalc.core",
+      "inputs": {},
+      "outputs": {}
+    }
+  ],
+  "data_schemas": [],
+  "requirements": {
+    "runtime": "python>=3.10",
+    "dependencies": [],
+    "network": "none",
+    "os": []
+  },
+  "provenance": {
+    "created_by": "CapsuleKit open core example",
+    "created_at": "2026-11-29T00:00:00Z",
+    "source": "hand-authored example",
+    "confirmation": "confirmed",
+    "sealed_at": "2026-11-29T16:42:10Z"
+  },
+  "files": [
+    {
+      "path": "checks/check_ok.py",
+      "sha256": "9265941d0e2f126e0d68b58bc0b56d502763b0ff2f23b182d37684af0793eb44",
+      "bytes": 80,
+      "role": "check"
+    },
+    {
+      "path": "src/tinycalc/__init__.py",
+      "sha256": "1d3c63ca8ab50d1033d7881030c8de38605ef906bf62011e182f7c09e54217e2",
+      "bytes": 89,
+      "role": "code"
+    },
+    {
+      "path": "src/tinycalc/core.py",
+      "sha256": "dc0448de45e3294a14dcec23bf94609d30ec39895becb056f385e7fbaae598c7",
+      "bytes": 200,
+      "role": "code"
+    }
+  ],
+  "proof": {
+    "checks": [
+      {
+        "id": "ok",
+        "file": "checks/check_ok.py",
+        "proves": "The fixture check runs and passes.",
+        "timeout_seconds": 30
+      }
+    ]
+  },
+  "digest": {
+    "algorithm": "sha256",
+    "value": "acbed659198902148251287295d949b5a535827463a69b134fe4480f563f473f"
+  }
+}
