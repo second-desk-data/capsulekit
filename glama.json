@@ -1,1 +1,1 @@
-{"$schema":"https://glama.ai/mcp/schemas/server.json","maintainers":["second-desk-data"]}
+{"$schema":"https://glama.ai/mcp/schemas/server.json","description":"Inspect and verify sealed software capsules before you trust what they claim.","maintainers":["second-desk-data"],"name":"CapsuleKit"}

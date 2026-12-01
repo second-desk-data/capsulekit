@@ -1,79 +1,42 @@
-# CapsuleKit (open core)
+# CapsuleKit
 
-Ship your code as a capsule, and any AI can know exactly what it is,
-what it says, and what it does, and prove it.
+Inspect and verify sealed software capsules before you trust what they claim.
 
-Your buyers are agents now, and agents choose from prose. Your
-README says what your code does. Their agent reads it, guesses, and
-either trusts you or moves on. Neither of you can check the claim.
+A capsule is a package that states, in structured terms, what a piece of software is, what it does, what it refuses to do, and what it needs. The statements are bound to the exact bytes by content hashes, and the headline claims are carried by executable proof checks that a verifier runs again before believing a word. This repo is the open core of CapsuleKit: 2 MCP tools, 54 tests, Python standard library only, nothing to install. The format is defined in SPEC.md (capsule format 1.0).
 
-A capsule is the fix: a package your codebase ships that states, in
-exact structured terms, what it is, what it does, what it refuses to
-do, how to call it, and what it needs, with the statements bound to
-the exact bytes by content hashes, and the headline claims carried
-by executable proof checks that a verifier re runs before it
-believes a word.
+## Tools
 
-The format is defined in [SPEC.md](SPEC.md) (capsule format 1.0).
-It is machine first and, deliberately, human auditable: an artifact
-an AI can verify and a human can audit is worth more than one
-locked to either reader.
+| Tool | What it returns |
+|---|---|
+| `capsule_inspect` | A capsule's self description in one read: identity, purpose, capabilities with typed inputs and outputs, interfaces, requirements, and provenance. Nothing in the capsule executes. |
+| `capsule_verify` | One verdict object, VERIFIED, FAILED, or INVALID, after recomputing the manifest digest and every file hash and running the capsule's bundled proof checks again in separate processes. |
 
-## What this repo is
+## Setup
 
-The free, open core of CapsuleKit, in Python standard library only:
+1. Clone this repo. There is nothing to install; the kit runs on the Python 3 standard library alone.
+2. Start the MCP server: `PYTHONPATH=src python3 -m capsulekit serve`
 
-- **Verify** any capsule: structure validated, digest and every
-  file hash recomputed, bundled proof checks re run in separate
-  processes, one verdict object out: VERIFIED, FAILED, or INVALID.
-- **Inspect** any capsule in one read: identity, purpose,
-  capabilities with typed inputs and outputs, interfaces,
-  requirements, provenance. Nothing executes.
-- **Seal** a capsule you authored: recompute file hashes and the
-  manifest digest after edits.
-- **Serve** inspection and verification as MCP tools
-  (`capsule_inspect`, `capsule_verify`), so any agent can
-  understand and verify a capsule before touching it.
+The same work is on the command line:
 
-```
-PYTHONPATH=src python3 -m capsulekit verify examples/tiny-capsule
+```bash
 PYTHONPATH=src python3 -m capsulekit inspect examples/tiny-capsule
-PYTHONPATH=src python3 -m capsulekit serve
+PYTHONPATH=src python3 -m capsulekit verify examples/tiny-capsule
 ```
 
-`examples/tiny-capsule` is a complete, sealed, working capsule of a
-two function calculator. Change one byte in it and verify again:
-the verdict flips to FAILED and names the file.
+Run the tests with `PYTHONPATH=src python3 -m unittest discover -s tests -t .`
 
-## Tests
+## Example
 
-54 tests ship in this repo, covering the model, schema,
-verifier, MCP server, and CLI (the full package's suite is 62,
-including the packer):
+`examples/tiny-capsule` is a complete, sealed, working capsule of a two function calculator. Verify it and the verdict is VERIFIED. Change one byte in any file inside it and verify again: the verdict flips to FAILED, and the verdict names the file that changed.
 
-```
-PYTHONPATH=src python3 -m unittest discover -s tests -t .
-```
+## Limits
 
-## What it does not claim
-
-No token savings. No new agent language. The research on those is
-public and it is not kind; this kit claims instant exact
-understanding with proof, and its own demo is the evidence.
-
-## The full package
-
-This repo is the free tool layer. The complete CapsuleKit package
-adds the packer (draft a capsule from an existing Python codebase
-by static analysis, with a confirmation worklist), the worked
-capsules of two real products with their full proof suites, and
-the integration guides:
-
-- Gumroad: https://deskside.gumroad.com/l/udlohk ($69 launch)
-- HUD DataVendor: a full codebase package is staged with HUD
-  DataVendor (Second Desk) at $75,000 non-exclusive.
+- A capsule proves that its statements match its bytes and that its proof checks pass. It cannot prove a claim nobody wrote a check for.
+- Verification runs the capsule's own proof checks in separate python3 processes. Treat an unknown capsule's checks as code you are choosing to run, because that is what they are.
+- This kit claims exact understanding with proof. It claims no token savings and no new agent language, and its own demo above is the evidence it offers.
+- No key is needed. The server runs locally and reads capsules by path.
+- This repo is the free tool layer. The packer that drafts a capsule from an existing codebase, the worked capsules of two real products, and the integration guides are in the full package, sold under its own license terms.
 
 ## License
 
-MIT for this open core repository. The full CapsuleKit package is
-sold under its own license terms.
+MIT for this open core repository. See LICENSE.
